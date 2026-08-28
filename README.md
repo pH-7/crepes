@@ -151,6 +151,20 @@ Weights change according to whether the user prioritizes confidence, speed, or u
 
 Crêpes is an early private prototype. The core method is implemented and testable; authentication, encrypted multi-device persistence, model-assisted route research, external integrations, and validated outcome studies are intentionally future work.
 
+## Why Crepes is personal
+
+<p align="center">
+  <img src="assets/pierre-henry-crepes-story.png" alt="Pierre-Henry enjoying a crêpe beside a close-up of his favorite Crêpe Mikado with hot chocolate" width="100%">
+</p>
+
+I have loved crêpes since I was five. They are deeply connected to my childhood and some of my warmest memories. My forever favorite is the **Crêpe Mikado**: warm crêpes covered with dark melted hot chocolate and served with ice cream. 🍫🍨
+
+That personal story inspired the name. Just as a memorable stack of crêpes is built one thin layer at a time, meaningful achievements are built by stacking useful evidence—one decisive layer after another.
+
+## Author
+
+Made with ❤️ by **Pierre-Henry Soria**. A super passionate & enthusiastic problem-solver engineer. Also a true cheese 🧀, ristretto ☕️, and dark chocolate lover! 😋
+
 ---
 
 <p align="center"><strong>Crêpes — stack evidence, not tasks.</strong></p>
