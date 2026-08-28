@@ -1,67 +1,156 @@
-# Crêpes
+<p align="center">
+  <img src="assets/crepes-banner.png" alt="Abstract layers of evidence forming a clear route" width="100%">
+</p>
 
-**Stack evidence. Reach anything.**
+<h1 align="center">Crêpes</h1>
 
-Crêpes is an adaptive achievement engine for people who know what they want to achieve but may not know how to get there.
+<p align="center">
+  <strong>Stack evidence. Reach anything.</strong><br>
+  An adaptive achievement engine for people who know what they want—but may not know how to get there.
+</p>
 
-Instead of generating one plausible plan and hoping it survives contact with reality, it runs the **Crêpes Loop**:
+<p align="center">
+  <img alt="Stage: private prototype" src="https://img.shields.io/badge/stage-private%20prototype-1b493c?style=flat-square">
+  <img alt="Tests: 11 passing" src="https://img.shields.io/badge/tests-11%20passing-d7f06a?style=flat-square&labelColor=1b493c">
+  <img alt="Built with JavaScript" src="https://img.shields.io/badge/JavaScript-ES%20modules-f16b3a?style=flat-square&labelColor=1b493c">
+  <img alt="Local-first" src="https://img.shields.io/badge/data-local--first-f6f4ed?style=flat-square&labelColor=1b493c">
+</p>
 
-1. **Define** observable success and real constraints.
-2. **Compare** three viable routes and their assumptions.
-3. **Move** at the current bottleneck using a prepared action kit.
-4. **Read** what actually happened as evidence.
-5. **Adapt** the route without losing context or creating backlog.
+---
+
+## The problem
+
+Most goal tools assume the user already knows the route. They help organize tasks, schedule work, or maintain motivation—but an organized plan can still be the wrong plan.
+
+Crêpes starts from a different principle:
+
+> **I know what I want to achieve, but I may not know how to get there.**
+
+It treats an ambition as a pathfinding problem under uncertainty. Rather than generating one long task list, Crêpes keeps several routes alive, exposes what each route assumes, and recommends the move that creates the most useful progress or evidence now.
+
+## The Crêpes Loop
+
+```text
+DEFINE  → Make success observable and protect real constraints.
+COMPARE → Keep multiple routes alive and expose assumptions.
+MOVE    → Execute the best decision current capacity supports.
+READ    → Capture observable results—including negative evidence.
+ADAPT   → Support, refine, retire, or resize the route.
+   ↑__________________________________________________________|
+```
+
+Every move adds one thin layer of evidence. Over time, those layers become a route the user has earned confidence in.
+
+## What makes it different
+
+| Typical product | What it optimizes | What Crêpes adds |
+| --- | --- | --- |
+| To-do list | Organization | Decides what deserves to become a task |
+| AI planner | Plausible decomposition | Keeps independent routes and tests assumptions |
+| Habit tracker | Consistency | Distinguishes repetition from outcome movement |
+| AI coach | Reflection and encouragement | Produces an executable, evidence-seeking move |
+| Autonomous agent | Completing an assigned action | Helps determine which action should be assigned |
+
+Crêpes measures **verified outcome movement per hour of user effort**, not the size of a backlog or the length of a streak.
+
+## Current capabilities
+
+- Outcome Contract with observable proof, capacity, deadline, and constraints
+- Goal classification across business, career, learning, and personal ambitions
+- Three independent candidate routes for every supported goal type
+- Optimization for **confidence**, **speed**, or **upside**
+- Visible assumptions and explainable Decision Fit scoring
+- Capacity-aware moves that resize to 15, 30, or 60 minutes
+- Prepared scripts, briefs, and checklists that remove execution friction
+- Four evidence outcomes: supported, partial signal, disproved, or circumstances changed
+- Automatic route advancement, refinement, retirement, and recovery
+- Append-only evidence ledger and decision trail
+- Portable Markdown journey export
+- Local-first browser persistence with automatic schema migration
+- Responsive interface with reduced-motion support
+
+## A 60-second example
+
+Enter:
+
+> “I want five paying clients for my design service.”
+
+Crêpes might compare:
+
+1. **Demand route** — speak to likely customers before building.
+2. **Leverage route** — use existing trust and warm access.
+3. **Proof route** — create a small before-and-after demonstration.
+
+Each route shows what must be true, who it suits, and how strongly it fits the user's priority. If the first route produces negative evidence, Crêpes preserves the learning, retires the assumption, and activates the strongest independent alternative.
+
+Negative evidence becomes progress because it prevents larger wasted commitments.
 
 ## Run locally
 
-Requirements: Node.js 20.19+ or 22.12+.
+Requires Node.js 20.19+ or 22.12+.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Then open the local URL printed by Vite.
+Vite prints the local URL when the application is ready.
 
-## Verify
+## Validate
 
 ```bash
 npm test
 npm run build
 ```
 
-## MVP scope
+The decision engine currently has 11 tests covering classification, route generation, route choice, capacity resizing, positive and negative evidence, constraint absorption, move preparation, export, migration, and scoring behavior.
 
-The current prototype supports:
-
-- One active goal
-- A two-step Outcome Contract
-- Goal-domain classification across business, career, learning, and personal ambitions
-- Three comparable routes optimized for confidence, speed, or upside
-- Visible assumptions and a transparent Decision Fit score
-- Instant move resizing for 15, 30, or 60 minutes
-- Ready-to-use action kits that remove preparation friction
-- Four check-in outcomes
-- Evidence-based route retirement, refinement, or advancement
-- On-demand obstacle absorption
-- Append-only evidence and decision histories
-- Markdown journey export
-- Automatic migration from the original prototype
-- Local browser persistence
-- Responsive, accessible UI
-
-It intentionally excludes authentication, external integrations, autonomous actions, multiple goals, streaks, and habit tracking.
-
-## Project structure
+## Architecture
 
 ```text
-src/engine.js      Decision and route-recalculation logic
-src/main.js        UI rendering and interaction
-src/styles.css     Responsive product interface
-test/engine.test.js Decision-engine tests
-docs/product-brief.md Product strategy and MVP boundaries
+src/engine.js         Route portfolio, scoring, adaptation, export
+src/main.js           Product rendering, state, interaction, migration
+src/styles.css        Responsive visual system
+test/engine.test.js   Decision-engine behavior tests
+docs/                 Product thesis, public story, architecture
 ```
 
-## Important limitation
+The current prototype deliberately uses a transparent local decision engine. Future model-assisted route generation will sit behind the same typed decision boundary so user constraints, source provenance, reversibility, and external-action approval remain enforceable.
 
-This version uses a transparent local decision engine rather than a remote AI model. That makes the core method testable without API keys. A production version can add model-assisted route generation behind the same decision boundary while preserving explicit assumptions, source provenance, and user approval for external actions.
+## Decision Fit
+
+The displayed score ranks moves; it does **not** predict success.
+
+```text
+progress + information + options preserved + reversibility
+----------------------------------------------------------
+                effort + risk + time
+```
+
+Weights change according to whether the user prioritizes confidence, speed, or upside. The heuristic must be validated against real outcome data before any scientific or predictive claim is made.
+
+## Trust principles
+
+- The user owns the definition of success.
+- Assumptions remain visible.
+- Recommendations and verified evidence are distinct.
+- Negative results are never disguised as wins.
+- External actions require explicit approval.
+- Medical, legal, financial, and other high-stakes decisions must escalate to qualified humans.
+- Local preparation, upload, and publication are separate states.
+
+## Product documents
+
+- [Product brief](docs/product-brief.md)
+- [Public story and positioning](docs/public-story.md)
+- [Technical architecture](docs/architecture.md)
+- [Roadmap](docs/roadmap.md)
+- [Security policy](SECURITY.md)
+
+## Status
+
+Crêpes is an early private prototype. The core method is implemented and testable; authentication, encrypted multi-device persistence, model-assisted route research, external integrations, and validated outcome studies are intentionally future work.
+
+---
+
+<p align="center"><strong>Crêpes — stack evidence, not tasks.</strong></p>

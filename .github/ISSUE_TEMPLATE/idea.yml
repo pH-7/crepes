@@ -1,0 +1,26 @@
+name: Product idea
+description: Propose an improvement to the Crêpes method or experience.
+title: "[Idea]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: outcome
+    attributes:
+      label: User outcome
+      description: What should become easier or more reliable for the user?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence or observation
+      description: What suggests this is a real problem rather than a speculative feature?
+    validations:
+      required: true
+  - type: textarea
+    id: smallest-test
+    attributes:
+      label: Smallest useful test
+      description: How could the idea be validated before a large implementation?
+    validations:
+      required: true
