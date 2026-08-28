@@ -147,11 +147,7 @@ Weights change according to whether the user prioritizes confidence, speed, or u
 - [Roadmap](docs/roadmap.md)
 - [Security policy](SECURITY.md)
 
-## Status
-
-Crêpes is an early private prototype. The core method is implemented and testable; authentication, encrypted multi-device persistence, model-assisted route research, external integrations, and validated outcome studies are intentionally future work.
-
-## Why Crepes is personal
+## ...Why Crepes is personal?
 
 <p align="center">
   <img src="assets/pierre-henry-crepes-story.png" alt="Pierre-Henry enjoying a crêpe beside a close-up of his favorite Crêpe Mikado with hot chocolate" width="100%">
@@ -164,6 +160,10 @@ That personal story inspired the name. Just as a memorable stack of crêpes is b
 ## Author
 
 Made with ❤️ by **Pierre-Henry Soria**. A super passionate & enthusiastic problem-solver engineer. Also a true cheese 🧀, ristretto ☕️, and dark chocolate lover! 😋
+
+## Status
+
+Crêpes is an early private prototype. The core method is implemented and testable; authentication, encrypted multi-device persistence, model-assisted route research, external integrations, and validated outcome studies are intentionally future work.
 
 ---
 
