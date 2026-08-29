@@ -2,6 +2,7 @@ import "./styles.css";
 import {
   createJourney,
   exportJourneyMarkdown,
+  getEvidenceState,
   prepareCurrentMove,
   recordObstacle,
   recordResult,
@@ -10,8 +11,8 @@ import {
   upgradeJourney,
 } from "./engine.js";
 
-const STORAGE_KEY = "crepes-journey-v2";
-const LEGACY_KEYS = ["crepes-journey-v1", "unmaze-journey-v1"];
+const STORAGE_KEY = "crepes-journey-v3";
+const LEGACY_KEYS = ["crepes-journey-v2", "crepes-journey-v1", "unmaze-journey-v1"];
 const app = document.querySelector("#app");
 let journey = loadJourney();
 
@@ -49,6 +50,8 @@ function onboardingTemplate() {
           <div class="form-step" data-step="2">
             <button class="back-button" type="button" data-back>← Back</button>
             <div class="step-count">02 / 02 · REALITY</div>
+            <label for="startingPoint">Where are you starting from?</label>
+            <textarea class="context-input" id="startingPoint" name="startingPoint" rows="2" maxlength="360" required placeholder="What have you tried? What assets, access, experience, or obstacles already exist?"></textarea>
             <label for="evidence">What observable evidence would mean “done”?</label>
             <input id="evidence" name="evidence" required placeholder="A payment received, a certificate earned, a result measured…" />
             <div class="form-grid">
@@ -91,6 +94,8 @@ function onboardingTemplate() {
 
 function dashboardTemplate(data) {
   const move = data.currentMove;
+  const evidenceState = getEvidenceState(data);
+  const liveRoutes = data.routeCandidates.length - data.retiredRouteIds.length;
   const evidenceEntries = data.evidenceLog.slice(0, 4);
   const historyEntries = data.routeHistory.slice(0, 4);
   return `
@@ -101,9 +106,9 @@ function dashboardTemplate(data) {
         <div class="goal-label">Active outcome</div>
         <h2>${escapeHtml(data.input.ambition)}</h2>
         <div class="progress-block">
-          <div class="progress-label"><span>Verified movement</span><strong>${data.progress}%</strong></div>
-          <div class="progress-track"><i style="width:${data.progress}%"></i></div>
-          <small>Route confidence—not task completion</small>
+          <div class="progress-label"><span>Evidence state</span><strong>${escapeHtml(evidenceState.label)}</strong></div>
+          <div class="evidence-track" aria-label="Evidence strength ${evidenceState.strength} of 3">${[1, 2, 3].map((level) => `<i class="${level <= evidenceState.strength ? "filled" : ""}"></i>`).join("")}</div>
+          <small>${escapeHtml(evidenceState.detail)}</small>
         </div>
         <nav class="side-nav">
           <a class="active" href="#move"><span>↗</span> Best move</a>
@@ -119,7 +124,7 @@ function dashboardTemplate(data) {
 
       <main class="dashboard">
         <header class="dashboard-header">
-          <div><div class="today">DECISION ${data.decisionNumber} · ${formatDate(new Date())}</div><h1>Command center</h1></div>
+          <div><div class="today">DECISION ${data.decisionNumber} · ${formatDate(new Date())}</div><h1>Your decision path</h1></div>
           <button id="open-obstacle" class="reality-button"><span>+</span> Reality changed</button>
         </header>
 
@@ -138,6 +143,11 @@ function dashboardTemplate(data) {
           </div>
           <h2>${escapeHtml(move.title)}</h2>
           <p class="instruction">${escapeHtml(move.instruction)}</p>
+          ${data.decisionContext.safetyNote ? `<div class="safety-boundary"><span>QUALIFIED-HUMAN BOUNDARY · ${escapeHtml(data.decisionContext.highStakesDomain)}</span><strong>${escapeHtml(data.decisionContext.safetyNote)}</strong></div>` : ""}
+          <div class="decision-lens">
+            <div><span>UNKNOWN TO REMOVE NOW</span><strong>${escapeHtml(data.decisionContext.bottleneck)}</strong></div>
+            <div><span>WHY THIS FITS REALITY</span><strong>${escapeHtml(data.decisionContext.fitSummary)}</strong></div>
+          </div>
           <div class="move-scope-note"><span>◌</span>${escapeHtml(move.scopeNote)}</div>
           <div class="move-meta">
             <div class="capacity-control">
@@ -153,7 +163,7 @@ function dashboardTemplate(data) {
           </div>
           <div id="explanation" class="explanation" hidden>
             <div><strong>Why this decision</strong><p>${escapeHtml(move.why)}</p></div>
-            <div class="assumption-callout"><span>ASSUMPTION UNDER TEST</span><b>${escapeHtml(data.route.assumption)}</b></div>
+            <div class="assumption-callout"><span>DECISION QUESTION</span><b>${escapeHtml(move.decisionQuestion || data.route.assumption)}</b></div>
             <div class="score-grid">
               <span>Progress <b>${move.progress}/10</b></span>
               <span>Information <b>${move.information}/10</b></span>
@@ -171,16 +181,16 @@ function dashboardTemplate(data) {
             <small>Optimized for ${preferenceLabel(data.input.preference)}</small>
           </div>
           <div class="route-cards">
-            ${data.routeCandidates.map((candidate) => routeCard(candidate, data.selectedRouteId)).join("")}
+            ${data.routeCandidates.map((candidate) => routeCard(candidate, data.selectedRouteId, data.retiredRouteIds)).join("")}
           </div>
         </section>
 
         <div class="dashboard-grid rich-grid">
           <section class="panel signals-panel">
             <div class="panel-heading"><span>Evidence stack</span><small>MEASURED, NOT MOTIVATIONAL</small></div>
-            <div class="metric"><strong>${data.completedMoves}</strong><span>useful moves</span></div>
-            <div class="metric"><strong>${data.uncertaintyRemoved}</strong><span>unknowns removed</span></div>
-            <div class="metric"><strong>${data.routeHistory.length}</strong><span>decisions explained</span></div>
+            <div class="metric"><strong>${data.evidenceMoves}</strong><span>evidence moves</span></div>
+            <div class="metric"><strong>${data.assumptionsResolved}</strong><span>assumptions resolved</span></div>
+            <div class="metric"><strong>${liveRoutes}</strong><span>live routes</span></div>
             <div class="stack-visual" aria-hidden="true">${Array.from({ length: 6 }, (_, index) => `<i class="${index < Math.max(1, Math.min(6, data.evidenceLog.length + 1)) ? "filled" : ""}"></i>`).join("")}</div>
           </section>
 
@@ -188,6 +198,7 @@ function dashboardTemplate(data) {
             <div class="panel-heading"><span>Outcome contract</span><small>HUMAN CONTROLLED</small></div>
             <dl>
               <div><dt>PROOF OF SUCCESS</dt><dd>${escapeHtml(data.input.evidence)}</dd></div>
+              <div><dt>STARTING POINT</dt><dd>${escapeHtml(data.input.startingPoint)}</dd></div>
               <div><dt>TARGET</dt><dd>${formatDeadline(data.input.deadline)}</dd></div>
               <div><dt>CAPACITY</dt><dd>${data.input.hours} hours / week</dd></div>
               <div><dt>CONSTRAINTS</dt><dd>${escapeHtml(data.input.constraints)}</dd></div>
@@ -212,15 +223,17 @@ function dashboardTemplate(data) {
     ${obstacleDialog()}`;
 }
 
-function routeCard(candidate, selectedId) {
+function routeCard(candidate, selectedId, retiredRouteIds) {
   const active = candidate.id === selectedId;
-  return `<article class="route-card ${active ? "active" : ""}">
-    <div class="route-card-top"><span>${escapeHtml(candidate.type)}</span><strong>${candidate.score}<small>/100</small></strong></div>
+  const retired = retiredRouteIds.includes(candidate.id);
+  return `<article class="route-card ${active ? "active" : ""} ${retired ? "retired" : ""}">
+    <div class="route-card-top"><span>${retired ? "Retired by evidence" : escapeHtml(candidate.type)}</span><strong>${candidate.score}<small>/100</small></strong></div>
     <h3>${escapeHtml(candidate.label)}</h3>
     <p>${escapeHtml(candidate.description)}</p>
     <div class="route-assumption"><span>MUST BE TRUE</span>${escapeHtml(candidate.assumption)}</div>
+    <div class="route-fit"><span>CONTEXT FIT</span>${escapeHtml(candidate.fitReasons?.join(" ") || "Fits your current decision context.")}</div>
     <small>Best for: ${escapeHtml(candidate.bestFor)}</small>
-    <button data-route="${candidate.id}" ${active ? "disabled" : ""}>${active ? "Active route" : "Test this route"}</button>
+    <button data-route="${candidate.id}" ${active || retired ? "disabled" : ""}>${retired ? "Retired permanently" : active ? "Active route" : "Test this route"}</button>
   </article>`;
 }
 
@@ -252,8 +265,10 @@ function moveKitDialog(data) {
       <div class="eyebrow"><span></span> Friction removed</div>
       <h2>${escapeHtml(kit.title)}</h2>
       <p>${escapeHtml(kit.intro)}</p>
-      <div class="kit-section"><span>READY-TO-USE DRAFT</span><blockquote id="kit-draft">${escapeHtml(kit.draft)}</blockquote><button type="button" id="copy-draft" class="copy-button">Copy draft</button></div>
+      <div class="kit-section action-brief"><span>PERSONALIZED ACTION BRIEF</span><pre id="kit-brief">${escapeHtml(kit.actionBrief)}</pre><button type="button" id="copy-brief" class="copy-button">Copy full brief</button></div>
+      <div class="kit-section"><span>${escapeHtml(kit.draftLabel)}</span><blockquote>${escapeHtml(kit.draft)}</blockquote></div>
       <div class="kit-section"><span>EXECUTION CHECKLIST</span><ol>${kit.checklist.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ol></div>
+      <div class="kit-section"><span>WHAT HAPPENS NEXT</span><ul>${kit.branches.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul></div>
       <div class="kit-proof"><span>CAPTURE THIS</span><b>${escapeHtml(kit.successSignal)}</b></div>
       <button class="primary-button" value="cancel">Ready to run <span>→</span></button>
     </form>
@@ -346,8 +361,8 @@ function bindEvents() {
 
   const kitDialog = document.querySelector("#kit-dialog");
   document.querySelector("#prepare-move")?.addEventListener("click", () => kitDialog.showModal());
-  document.querySelector("#copy-draft")?.addEventListener("click", async (event) => {
-    await navigator.clipboard.writeText(document.querySelector("#kit-draft").textContent);
+  document.querySelector("#copy-brief")?.addEventListener("click", async (event) => {
+    await navigator.clipboard.writeText(prepareCurrentMove(journey).copyText);
     event.currentTarget.textContent = "Copied";
   });
 
@@ -401,7 +416,7 @@ function downloadJourney(data) {
 }
 
 function phaseLabel(phase) {
-  return ({ probe: "TEST", build: "BUILD", refine: "REFINE", alternate: "NEW ROUTE", recalibrate: "RE-ENTRY" })[phase] || "MOVE";
+  return ({ probe: "TEST", build: "BUILD", refine: "REFINE", alternate: "NEW ROUTE", recalibrate: "RE-ENTRY", reframe: "REFRAME", restart: "RESTART" })[phase] || "MOVE";
 }
 
 function preferenceLabel(preference) {

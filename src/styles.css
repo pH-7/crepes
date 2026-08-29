@@ -43,6 +43,7 @@ button { cursor: pointer; }
 .goal-form label { display: block; margin-bottom: 13px; color: var(--ink); font-size: 14px; font-weight: 700; }
 .goal-form textarea, .goal-form input, dialog textarea { width: 100%; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; outline: 0; background: transparent; color: var(--ink); resize: vertical; }
 .goal-form textarea { min-height: 98px; font-size: 24px; font-weight: 500; line-height: 1.45; letter-spacing: -.025em; }
+.goal-form .context-input { min-height: 72px; margin-bottom: 22px; font-size: 15px; font-weight: 500; line-height: 1.55; letter-spacing: 0; }
 .goal-form input { padding: 10px 0 14px; font-size: 16px; }
 .goal-form textarea:focus, .goal-form input:focus, dialog textarea:focus { border-color: var(--green); }
 .goal-form ::placeholder, dialog ::placeholder { color: #a8aba5; }
@@ -77,6 +78,9 @@ button { cursor: pointer; }
 .progress-label strong { color: var(--lime); font-family: "DM Mono"; }
 .progress-track { height: 3px; margin: 10px 0; overflow: hidden; background: rgba(255,255,255,.13); }
 .progress-track i { display: block; height: 100%; background: var(--lime); transition: width .5s ease; }
+.evidence-track { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin: 10px 0; }
+.evidence-track i { height: 3px; background: rgba(255,255,255,.13); }
+.evidence-track i.filled { background: var(--lime); }
 .progress-block small { color: #82998d; font-size: 8px; }
 .side-nav { display: flex; flex-direction: column; gap: 4px; margin-top: 28px; }
 .side-nav a { display: flex; gap: 12px; padding: 11px 12px; border-radius: 7px; color: #9eb0a7; font-size: 12px; text-decoration: none; }
@@ -99,6 +103,9 @@ button { cursor: pointer; }
 .move-score strong { margin-left: 5px; color: var(--green); font-size: 16px; }
 .move-card h2 { position: relative; z-index: 1; max-width: 730px; margin: 24px 0 13px; font-size: clamp(25px, 3.2vw, 38px); line-height: 1.14; letter-spacing: -.045em; }
 .instruction { max-width: 760px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+.safety-boundary { max-width: 800px; margin-top: 20px; padding: 13px 15px; border: 1px solid #e3b9a8; border-left: 4px solid var(--orange); border-radius: 6px; background: #fff4ee; }
+.safety-boundary span { display: block; margin-bottom: 6px; color: #9f4729; font-family: "DM Mono"; font-size: 7px; letter-spacing: .09em; text-transform: uppercase; }
+.safety-boundary strong { display: block; color: #633a2d; font-size: 10px; line-height: 1.55; }
 .move-meta { display: grid; grid-template-columns: 140px 1fr; gap: 28px; margin: 28px 0; padding: 20px 0; border-top: 1px solid #e8e6df; border-bottom: 1px solid #e8e6df; }
 .move-meta div { display: flex; flex-direction: column; gap: 6px; }
 .move-meta span { color: #999d97; font-family: "DM Mono"; font-size: 8px; letter-spacing: .1em; }
@@ -146,7 +153,7 @@ button { cursor: pointer; }
 .evidence-entry > strong { font-size: 10px; }
 .evidence-entry p { color: var(--muted); font-size: 10px; line-height: 1.5; }
 
-dialog { width: min(620px, calc(100vw - 30px)); padding: 0; border: 0; border-radius: 14px; background: var(--white); box-shadow: 0 30px 100px rgba(13,31,25,.3); }
+dialog { width: min(620px, calc(100vw - 30px)); max-height: calc(100vh - 30px); padding: 0; overflow: auto; border: 0; border-radius: 14px; background: var(--white); box-shadow: 0 30px 100px rgba(13,31,25,.3); }
 dialog::backdrop { background: rgba(16,31,26,.66); backdrop-filter: blur(4px); }
 dialog form { position: relative; padding: 36px; }
 dialog .eyebrow { justify-content: flex-start; }
@@ -198,7 +205,7 @@ dialog .primary-button { width: 100%; margin-top: 20px; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 
-/* Crêpes v2 — adaptive route lab */
+/* Crêpes v3 — contextual decision engine */
 .preference-fieldset {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -277,6 +284,10 @@ dialog .primary-button { width: 100%; margin-top: 20px; }
 .move-score small { color: #9a9e97; font-size: 7px; }
 .move-scope-note { display: flex; gap: 8px; max-width: 760px; margin-top: 16px; padding: 10px 12px; border-radius: 6px; background: #f4f5ec; color: #67716a; font-size: 10px; line-height: 1.5; }
 .move-scope-note span { color: var(--orange); font-size: 15px; }
+.decision-lens { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 800px; margin-top: 20px; }
+.decision-lens div { padding: 12px 14px; border: 1px solid #e3e1d8; border-radius: 7px; background: #fbfaf4; }
+.decision-lens span { display: block; margin-bottom: 6px; color: var(--orange); font-family: "DM Mono"; font-size: 7px; letter-spacing: .09em; }
+.decision-lens strong { display: block; color: #46504a; font-size: 10px; line-height: 1.55; }
 .move-meta { grid-template-columns: 190px 1fr; }
 .capacity-control > div { display: flex; gap: 5px; }
 .capacity-control button { min-width: 43px; padding: 5px 7px; border: 1px solid var(--line); border-radius: 5px; background: transparent; color: var(--muted); font-family: "DM Mono"; font-size: 8px; }
@@ -307,10 +318,16 @@ dialog .primary-button { width: 100%; margin-top: 20px; }
 .route-card > p { min-height: 38px; margin: 0; color: var(--muted); font-size: 9px; line-height: 1.55; }
 .route-assumption { flex: 1; margin: 15px 0 10px; padding-top: 12px; border-top: 1px solid #e4e2dc; color: #444c47; font-size: 9px; line-height: 1.5; }
 .route-assumption span { display: block; margin-bottom: 5px; color: #9a9e97; font-family: "DM Mono"; font-size: 6px; letter-spacing: .09em; }
+.route-fit { margin-bottom: 10px; padding: 9px; border-radius: 5px; background: #f2f4e9; color: #58635c; font-size: 8px; line-height: 1.5; }
+.route-fit span { display: block; margin-bottom: 4px; color: var(--green); font-family: "DM Mono"; font-size: 6px; letter-spacing: .09em; }
 .route-card > small { margin-bottom: 14px; color: #888d87; font-size: 7px; line-height: 1.4; }
 .route-card > button { width: 100%; min-height: 35px; border: 1px solid var(--green); border-radius: 6px; background: transparent; color: var(--green); font-size: 9px; font-weight: 700; }
 .route-card > button:hover:not(:disabled) { background: var(--green); color: white; }
 .route-card > button:disabled { border-color: #d6d9c2; background: #f1f6e5; color: var(--green); cursor: default; }
+.route-card.retired { border-color: #ddd8d1; background: #eceae4; opacity: .72; box-shadow: none; }
+.route-card.retired:hover { transform: none; }
+.route-card.retired .route-card-top > span { color: #9f4729; }
+.route-card.retired > button:disabled { border-color: #d8c6bd; background: #f4e8e2; color: #87442e; }
 
 .rich-grid { grid-template-columns: 1fr 1fr; margin-top: 36px; }
 .signals-panel { position: relative; overflow: hidden; min-height: 190px; }
@@ -342,9 +359,11 @@ dialog .primary-button { width: 100%; margin-top: 20px; }
 .kit-section { margin-top: 20px; padding: 17px; border: 1px solid #e0ded7; border-radius: 7px; background: #f6f5ef; }
 .kit-section > span, .kit-proof > span { display: block; margin-bottom: 10px; color: var(--orange); font-family: "DM Mono"; font-size: 7px; letter-spacing: .09em; }
 .kit-section blockquote { margin: 0; color: #35413b; font-size: 11px; line-height: 1.7; }
+.kit-section pre { margin: 0; overflow: auto; color: #35413b; font-family: "Manrope", sans-serif; font-size: 10px; line-height: 1.75; white-space: pre-wrap; }
 .copy-button { margin-top: 12px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 5px; background: white; color: var(--green); font-size: 8px; font-weight: 700; }
-.kit-section ol { margin: 0; padding-left: 19px; }
-.kit-section li { margin: 6px 0; color: #59615c; font-size: 9px; }
+.kit-section ol, .kit-section ul { margin: 0; padding-left: 19px; }
+.kit-section li { margin: 6px 0; color: #59615c; font-size: 9px; line-height: 1.5; }
+.action-brief { border-color: #cfd8a8; background: #f1f6e5; }
 .kit-proof { margin-top: 16px; padding: 14px; border-left: 3px solid var(--lime); background: #f1f6e5; }
 .kit-proof b { font-size: 10px; line-height: 1.5; }
 
@@ -366,6 +385,7 @@ dialog .primary-button { width: 100%; margin-top: 20px; }
   .dashboard-header h1 { font-size: 25px; }
   .reality-button { padding: 7px 9px; }
   .move-meta { grid-template-columns: 1fr; }
+  .decision-lens { grid-template-columns: 1fr; }
   .prepare-button { min-height: 44px; justify-content: center; }
   .explanation { grid-template-columns: 1fr; }
   .explanation .score-grid { grid-column: auto; }

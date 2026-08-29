@@ -56,13 +56,51 @@ This creates an auditable learning system. AI can propose routes and prepare wor
 ## Current product capabilities
 
 - Three candidate routes for every supported goal domain
+- Starting-point, capacity, deadline, and constraint-aware route ranking
+- Explicit diagnosis of the next uncertainty worth removing
 - User-selectable optimization for confidence, speed, or upside
 - Explicit assumption under test for each route
 - Capacity-aware move resizing
-- Prepared scripts, briefs, and checklists
+- Personalized action briefs with timeboxes, stop rules, and evidence branches
 - Automatic route switching when evidence disproves an assumption
+- Permanent route retirement and outcome reframing when the portfolio is exhausted
+- Bounded evidence, question-preparation, and qualified-human routes for high-stakes goals
 - Constraint absorption when circumstances change
 - Evidence ledger, decision trail, and portable Markdown export
+
+## Target users
+
+The initial wedge is ambitious independent people entering unfamiliar territory, especially first-time freelancers, founders, and creators pursuing a first client, paid pilot, or validated offer. Their outcomes are observable, credible routes can be tested quickly, and wasted work is expensive enough to make the value obvious.
+
+Secondary users are career changers, self-directed learners, and people coordinating a substantial personal transition. High-stakes users receive bounded preparation and qualified-human routes rather than unsupported advice.
+
+## User journey
+
+1. State the desired outcome in the user's own words.
+2. Define observable proof, the real starting point, capacity, deadline, and constraints.
+3. Compare three independent routes and the assumption behind each.
+4. Choose or accept one prepared, time-boxed move aimed at the highest-value unknown.
+5. Capture the observable result in under thirty seconds.
+6. Advance, narrow, retire, resize, or reframe from that evidence.
+7. Repeat until the outcome is proven, deliberately changed, or consciously stopped.
+
+## Simple MVP
+
+The current local-first application is the MVP: contextual route selection across supported goal domains, one prepared move at a time, four evidence outcomes, permanent route retirement, outcome reframing, and Markdown export. It deliberately excludes accounts, cloud sync, external actions, and opaque model calls so the core method can be evaluated before infrastructure or automation hides whether it works.
+
+## AI and automation
+
+AI should expand the route portfolio, research domain-specific options with source provenance, challenge duplicate assumptions, and prepare artifacts such as briefs, questions, checklists, and drafts. Automation may resize work from calendar capacity and capture evidence from explicitly approved read-only sources.
+
+The deterministic policy layer remains authoritative. AI cannot redefine success, conceal uncertainty, reactivate disproved routes, cross a high-stakes boundary, or claim an external action occurred. Sending, booking, purchasing, publishing, and other consequential actions remain separately approved and verified states.
+
+## Business model
+
+- **Free local core:** one active journey, the complete Crêpes Loop, local storage, and export.
+- **Crêpes Pro:** encrypted multi-device journeys, model-assisted route research, deeper preparation, and user-approved integrations.
+- **Professional workspace:** outcome portfolios and evidence trails for coaches, consultants, and small teams without turning the product into task surveillance.
+
+Subscription revenue is better aligned than success fees, advertising, or selling user data: Crêpes should earn money by improving decision quality and removing friction, never by encouraging more activity or claiming credit for outcomes it cannot verify.
 
 ## Product learning goals
 
@@ -85,7 +123,7 @@ The first product test should answer:
 
 ## Next technical increment
 
-Add a server-side route generator that returns typed candidate routes, source provenance, assumptions, risks, and prepared artifacts. The local decision boundary remains authoritative for user constraints, reversibility, approval requirements, and high-stakes escalation. Replace device-only storage with user-owned encrypted persistence only after the local method demonstrates meaningful outcome movement.
+Add a server-side route generator that returns typed candidate routes, source provenance, assumptions, risks, and prepared artifacts. The local contextual ranking and transition boundary remains authoritative for user constraints, reversibility, approval requirements, and high-stakes escalation. Replace device-only storage with user-owned encrypted persistence only after the local method demonstrates meaningful outcome movement.
 
 ## Intellectual foundations
 

@@ -11,7 +11,7 @@
 
 <p align="center">
   <img alt="Stage: private prototype" src="https://img.shields.io/badge/stage-private%20prototype-1b493c?style=flat-square">
-  <img alt="Tests: 11 passing" src="https://img.shields.io/badge/tests-11%20passing-d7f06a?style=flat-square&labelColor=1b493c">
+  <img alt="Tests: 20 passing" src="https://img.shields.io/badge/tests-20%20passing-d7f06a?style=flat-square&labelColor=1b493c">
   <img alt="Built with JavaScript" src="https://img.shields.io/badge/JavaScript-ES%20modules-f16b3a?style=flat-square&labelColor=1b493c">
   <img alt="Local-first" src="https://img.shields.io/badge/data-local--first-f6f4ed?style=flat-square&labelColor=1b493c">
 </p>
@@ -51,19 +51,23 @@ Every move adds one thin layer of evidence. Over time, those layers become a rou
 | AI coach | Reflection and encouragement | Produces an executable, evidence-seeking move |
 | Autonomous agent | Completing an assigned action | Helps determine which action should be assigned |
 
-Crêpes measures **verified outcome movement per hour of user effort**, not the size of a backlog or the length of a streak.
+Crêpes is designed around **verified outcome movement per hour of user effort**, not the size of a backlog or the length of a streak. That is the product's north-star metric; validating it against real outcomes is still future work.
 
 ## Current capabilities
 
-- Outcome Contract with observable proof, capacity, deadline, and constraints
+- Outcome Contract with starting point, observable proof, capacity, deadline, and constraints
 - Goal classification across business, career, learning, and personal ambitions
 - Three independent candidate routes for every supported goal type
+- Context-aware ranking using starting assets, weekly capacity, deadline pressure, and constraint load
+- Explicit diagnosis of the highest-value unknown to remove next
 - Optimization for **confidence**, **speed**, or **upside**
 - Visible assumptions and explainable Decision Fit scoring
 - Capacity-aware moves that resize to 15, 30, or 60 minutes
-- Prepared scripts, briefs, and checklists that remove execution friction
+- Personalized action briefs with a timebox, stop rule, proof signal, and evidence-dependent branches
 - Four evidence outcomes: supported, partial signal, disproved, or circumstances changed
-- Automatic route advancement, refinement, retirement, and recovery
+- Automatic route advancement, refinement, permanent retirement, and recovery
+- Outcome reframing when every original route has been disproved
+- Qualified-human boundaries for medical, legal, consequential financial, and crisis-sensitive goals
 - Append-only evidence ledger and decision trail
 - Portable Markdown journey export
 - Local-first browser persistence with automatic schema migration
@@ -103,7 +107,7 @@ npm test
 npm run build
 ```
 
-The decision engine currently has 11 tests covering classification, route generation, route choice, capacity resizing, positive and negative evidence, constraint absorption, move preparation, export, migration, and scoring behavior.
+The decision engine currently has 20 tests covering intent and high-stakes classification, contextual route generation, starting-asset ranking, deadline and capacity pressure, route choice, permanent retirement, portfolio exhaustion and restart, positive and negative evidence, constraint absorption, move preparation, export, safe migration, and scoring behavior.
 
 ## Architecture
 
@@ -127,7 +131,7 @@ progress + information + options preserved + reversibility
                 effort + risk + time
 ```
 
-Weights change according to whether the user prioritizes confidence, speed, or upside. The heuristic must be validated against real outcome data before any scientific or predictive claim is made.
+Weights change according to whether the user prioritizes confidence, speed, or upside. Starting-point signals, capacity fit, deadline pressure, and constraint load then adjust the ranking. The heuristic must be validated against real outcome data before any scientific or predictive claim is made.
 
 ## Trust principles
 

@@ -11,6 +11,7 @@ Crêpes separates four concerns:
 ### Outcome contract
 
 - Ambition in the user's own language
+- Current starting point, including prior attempts, assets, access, and obstacles
 - Observable proof of success
 - Target date
 - Weekly capacity
@@ -27,8 +28,11 @@ Each route contains:
 - Probe move and advancement move
 - Preparation kit
 - Decision Fit score
+- Context-fit explanation
 
-The active route is selected by the engine or explicitly by the user. Alternatives remain available until evidence retires or supersedes them.
+The active route is selected by the engine or explicitly by the user. Starting-point signals, weekly capacity, deadline pressure, and constraint load influence ranking. Alternatives remain available until evidence retires them permanently. If every route is disproved, the engine opens an outcome-reframing move instead of recycling a failed path.
+
+High-stakes medical, legal, consequential financial, and crisis-sensitive ambitions use a separate bounded portfolio. These routes may organize facts, prepare decision questions, and identify qualified support; they cannot diagnose, prescribe, determine rights, or recommend consequential financial action.
 
 ### Decision state
 
@@ -37,6 +41,7 @@ The active route is selected by the engine or explicitly by the user. Alternativ
 - Expected proof signal
 - Time, effort, risk, information, options, and reversibility attributes
 - Explanation and scope note
+- Highest-value unknown, timebox, stop rule, and evidence-dependent branches
 - Decision sequence number
 
 ### Evidence ledger
