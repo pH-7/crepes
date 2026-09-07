@@ -240,7 +240,7 @@ function routeCard(candidate, selectedId, retiredRouteIds) {
 function checkinDialog() {
   return `<dialog id="checkin-dialog">
     <form method="dialog" id="checkin-form">
-      <button class="dialog-close" value="cancel" aria-label="Close">×</button>
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Close">×</button>
       <div class="eyebrow"><span></span> Read reality</div>
       <h2>What did the move prove?</h2>
       <p>There is no bad result. Clear negative evidence can save more time than a completed task.</p>
@@ -261,7 +261,7 @@ function moveKitDialog(data) {
   const kit = prepareCurrentMove(data);
   return `<dialog id="kit-dialog" class="kit-dialog">
     <form method="dialog">
-      <button class="dialog-close" value="cancel" aria-label="Close">×</button>
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Close">×</button>
       <div class="eyebrow"><span></span> Friction removed</div>
       <h2>${escapeHtml(kit.title)}</h2>
       <p>${escapeHtml(kit.intro)}</p>
@@ -270,7 +270,7 @@ function moveKitDialog(data) {
       <div class="kit-section"><span>EXECUTION CHECKLIST</span><ol>${kit.checklist.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ol></div>
       <div class="kit-section"><span>WHAT HAPPENS NEXT</span><ul>${kit.branches.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul></div>
       <div class="kit-proof"><span>CAPTURE THIS</span><b>${escapeHtml(kit.successSignal)}</b></div>
-      <button class="primary-button" value="cancel">Ready to run <span>→</span></button>
+      <button class="primary-button" type="button" data-close-dialog>Ready to run <span>→</span></button>
     </form>
   </dialog>`;
 }
@@ -278,7 +278,7 @@ function moveKitDialog(data) {
 function obstacleDialog() {
   return `<dialog id="obstacle-dialog">
     <form method="dialog" id="obstacle-form">
-      <button class="dialog-close" value="cancel" aria-label="Close">×</button>
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Close">×</button>
       <div class="eyebrow"><span></span> Recalculate, don’t restart</div>
       <h2>What changed?</h2>
       <p>The outcome stays under your control. Crêpes will absorb the new constraint into the next move.</p>
@@ -304,6 +304,10 @@ function historyTemplate(entry) {
 }
 
 function bindEvents() {
+  document.querySelectorAll("[data-close-dialog]").forEach((button) => button.addEventListener("click", () => {
+    button.closest("dialog")?.close();
+  }));
+
   document.querySelectorAll("[data-example]").forEach((button) => button.addEventListener("click", () => {
     document.querySelector("#ambition").value = button.dataset.example;
     document.querySelector("#ambition").focus();
