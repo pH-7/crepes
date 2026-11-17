@@ -163,7 +163,7 @@ That personal story inspired the name. Just as a memorable stack of crêpes is b
 
 ## Author
 
-Made with ❤️ by **Pierre-Henry Soria**. A super passionate & enthusiastic problem-solver engineer. Also a true cheese 🧀, ristretto ☕️, and dark chocolate lover! 😋
+Made with ❤️ by **[Pierre-Henry Soria](https://pierrehenry.be)**. A super passionate & enthusiastic problem-solver engineer. Also a true cheese 🧀, ristretto ☕️, and dark chocolate lover! 😋
 
 ## Status
 
